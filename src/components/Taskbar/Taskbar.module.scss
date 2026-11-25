@@ -1,0 +1,157 @@
+.taskbar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--xp-z-taskbar);
+  display: flex;
+  align-items: stretch;
+  height: var(--xp-taskbar-height);
+  background: var(--xp-taskbar-bg);
+}
+
+// --- Start button (sprite from the asset pack: normal / hover / pressed) ------
+
+$start-width: 97px;
+$start-height: 31px;
+
+.start {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  width: $start-width;
+  height: 100%;
+  margin-right: 4px;
+  padding: 0 0 1px 9px;
+  background: url("/ui/start-button.png") no-repeat 0 0 / #{$start-width} #{$start-height * 3};
+  color: #fff;
+
+  &:hover {
+    background-position-y: -$start-height;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted #fff;
+    outline-offset: -4px;
+  }
+
+  img {
+    filter: drop-shadow(1px 1px 1px rgb(0 0 0 / 40%));
+  }
+}
+
+.startPressed,
+.startPressed:hover {
+  background-position-y: -$start-height * 2;
+}
+
+.startLabel {
+  font: italic 18px / 1 var(--xp-font-start);
+  letter-spacing: 0.5px;
+  text-shadow: 1px 1px 2px rgb(0 0 0 / 60%);
+}
+
+// --- Quick Launch -----------------------------------------------------------
+
+.quickLaunch {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 0 6px 0 8px;
+  // Toolbar grip, like XP.
+  border-left: 1px solid rgb(0 0 0 / 25%);
+  box-shadow: inset 1px 0 rgb(255 255 255 / 20%);
+}
+
+.quickLaunchButton {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+
+  &:hover {
+    border-color: rgb(255 255 255 / 35%);
+    background: rgb(255 255 255 / 15%);
+  }
+
+  &:active {
+    border-color: rgb(0 0 0 / 30%);
+    background: rgb(0 0 0 / 15%);
+  }
+}
+
+// --- Window buttons -----------------------------------------------------------
+
+.tasks {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 0 6px;
+}
+
+.taskItem {
+  flex: 0 1 160px;
+  min-width: 0;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, #4f94f5 0%, #3c81f3 10%, #3a7ef0 85%, #2b6ce0 100%);
+  box-shadow:
+    inset 1px 1px rgb(255 255 255 / 35%),
+    inset -1px -1px rgb(0 0 0 / 20%),
+    1px 1px 1px rgb(0 0 0 / 25%);
+  color: #fff;
+
+  &:hover {
+    background: linear-gradient(to bottom, #6aa6f8 0%, #53a0fb 10%, #4d93f6 85%, #3d82eb 100%);
+  }
+
+  img {
+    flex: none;
+  }
+}
+
+.taskActive,
+.taskActive:hover {
+  background: #1e52b7;
+  box-shadow:
+    inset 1px 1px 2px rgb(0 0 0 / 50%),
+    inset -1px -1px rgb(255 255 255 / 10%);
+}
+
+.taskLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// --- System tray ------------------------------------------------------------
+
+.tray {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 0 10px;
+  border-left: 1px solid var(--xp-tray-border);
+  background: var(--xp-tray-bg);
+  box-shadow: inset 1px 0 1px #18bbff;
+}
+
+.clock {
+  min-width: 48px;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+}

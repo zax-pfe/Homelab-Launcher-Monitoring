@@ -1,0 +1,139 @@
+// Windows XP Luna window frame.
+
+$caption: 21px;
+
+.window {
+  --frame: var(--xp-window-frame);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 3px solid var(--frame);
+  border-top: none;
+  border-radius: 8px 8px 0 0;
+  background: var(--frame);
+  box-shadow: 3px 3px 8px rgb(0 0 0 / 45%);
+}
+
+.titleBar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  margin: 0 -3px;
+  padding: 0 5px 0 6px;
+  border-radius: 7px 7px 0 0;
+  touch-action: none; // title bar drags windows on touch screens too
+  background: linear-gradient(
+    to bottom,
+    #0997ff,
+    #0053ee 8%,
+    #0050ee 40%,
+    #06f 88%,
+    #06f 93%,
+    #005bff 95%,
+    #003dd7 96%,
+    #003dd7
+  );
+}
+
+.titleIcon {
+  flex: none;
+  margin-right: 2px;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: #fff;
+  font-size: 13px;
+  font-weight: bold;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 1px 1px #0f1089;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--xp-surface);
+}
+
+// --- Inactive / maximized ---------------------------------------------------
+
+.inactive {
+  --frame: var(--xp-window-frame-inactive);
+
+  .titleBar {
+    background: linear-gradient(to bottom, #7a96df, #8ca6e6 10%, #7c99e1 50%, #7f9ce2 90%, #7192dc);
+  }
+
+  .title {
+    color: #d8e4f8;
+    text-shadow: none;
+  }
+
+  // Pale caption buttons (last row of the sprites), unless hovered or pressed.
+  .control:not(:hover, :active) {
+    background-position-y: -$caption * 4;
+  }
+}
+
+.maximized {
+  border-width: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  .titleBar {
+    margin: 0;
+    border-radius: 0;
+  }
+}
+
+// --- Caption buttons (sprites from the asset pack) --------------------------
+// Each sprite stacks 5 states of 21 px: normal, hover, pressed, (unused), inactive.
+
+.controls {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+
+.control {
+  width: $caption;
+  height: $caption;
+  background: no-repeat 0 0 / #{$caption} #{$caption * 5};
+
+  &:hover {
+    background-position-y: -$caption;
+  }
+
+  &:active {
+    background-position-y: -$caption * 2;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted #fff;
+    outline-offset: 1px;
+  }
+}
+
+.minimize {
+  background-image: url("/ui/caption-minimize.png");
+}
+
+.maximize {
+  background-image: url("/ui/caption-maximize.png");
+}
+
+.restore {
+  background-image: url("/ui/caption-restore.png");
+}
+
+.close {
+  background-image: url("/ui/caption-close.png");
+}

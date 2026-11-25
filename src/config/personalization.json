@@ -1,0 +1,136 @@
+{
+  "wallpapers": [
+    {
+      "id": "bliss",
+      "name": "Bliss",
+      "src": "/Assets/Wallpapers/Bliss.png"
+    },
+    {
+      "id": "ascent",
+      "name": "Ascent",
+      "src": "/Assets/Wallpapers/Ascent.png"
+    },
+    {
+      "id": "autumn",
+      "name": "Autumn",
+      "src": "/Assets/Wallpapers/Autumn.png"
+    },
+    {
+      "id": "azul",
+      "name": "Azul",
+      "src": "/Assets/Wallpapers/Azul.png"
+    },
+    {
+      "id": "follow",
+      "name": "Follow",
+      "src": "/Assets/Wallpapers/Follow.png"
+    },
+    {
+      "id": "plane",
+      "name": "Plane",
+      "src": "/Assets/Wallpapers/plane.png"
+    },
+    {
+      "id": "radiance",
+      "name": "Radiance",
+      "src": "/Assets/Wallpapers/Radiance.png"
+    },
+    {
+      "id": "red-moon-desert",
+      "name": "Red moon desert",
+      "src": "/Assets/Wallpapers/Red_moon_desert.png"
+    },
+    {
+      "id": "stonehenge",
+      "name": "Stonehenge",
+      "src": "/Assets/Wallpapers/Stonehenge.png"
+    },
+    {
+      "id": "tulips",
+      "name": "Tulips",
+      "src": "/Assets/Wallpapers/Tulips.png"
+    },
+    {
+      "id": "vortec-space",
+      "name": "Vortec space",
+      "src": "/Assets/Wallpapers/Vortec_space.png"
+    },
+    {
+      "id": "wind",
+      "name": "Wind",
+      "src": "/Assets/Wallpapers/Wind.png"
+    },
+    {
+      "id": "none",
+      "name": "(None)",
+      "src": null
+    }
+  ],
+  "avatars": [
+    {
+      "id": "duck",
+      "name": "Duck",
+      "src": "/avatars/duck.png"
+    },
+    {
+      "id": "astronaut",
+      "name": "Astronaut",
+      "src": "/avatars/astronaut.png"
+    },
+    {
+      "id": "beach",
+      "name": "Beach",
+      "src": "/avatars/beach.png"
+    },
+    {
+      "id": "dog",
+      "name": "Dog",
+      "src": "/avatars/dog.png"
+    },
+    {
+      "id": "fish",
+      "name": "Fish",
+      "src": "/avatars/fish.png"
+    },
+    {
+      "id": "flower",
+      "name": "Flower",
+      "src": "/avatars/flower.png"
+    },
+    {
+      "id": "frog",
+      "name": "Frog",
+      "src": "/avatars/frog.png"
+    },
+    {
+      "id": "guitar",
+      "name": "Guitar",
+      "src": "/avatars/guitar.png"
+    },
+    {
+      "id": "horses",
+      "name": "Horses",
+      "src": "/avatars/horses.png"
+    },
+    {
+      "id": "palm-trees",
+      "name": "Palm trees",
+      "src": "/avatars/palm-trees.png"
+    },
+    {
+      "id": "snowflake",
+      "name": "Snowflake",
+      "src": "/avatars/snowflake.png"
+    },
+    {
+      "id": "soccer-ball",
+      "name": "Soccer ball",
+      "src": "/avatars/soccer-ball.png"
+    },
+    {
+      "id": "space-shuttle",
+      "name": "Space shuttle",
+      "src": "/avatars/space-shuttle.png"
+    }
+  ]
+}

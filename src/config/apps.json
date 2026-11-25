@@ -1,0 +1,50 @@
+[
+  {
+    "id": "immich",
+    "name": "Immich",
+    "description": "Photo and video backup",
+    "url": "http://immich.homelab.local",
+    "icon": "/icons/services/immich.png",
+    "category": "Media",
+    "desktop": true,
+    "startMenu": true,
+    "enabled": true,
+    "openMode": "window"
+  },
+  {
+    "id": "jellyfin",
+    "name": "Jellyfin",
+    "description": "Media server for movies and TV shows",
+    "url": "http://jellyfin.homelab.local",
+    "icon": "/icons/services/jellyfin.png",
+    "category": "Media",
+    "desktop": true,
+    "startMenu": true,
+    "enabled": true,
+    "openMode": "window"
+  },
+  {
+    "id": "grafana",
+    "name": "Grafana",
+    "description": "Monitoring dashboards",
+    "url": "http://grafana.homelab.local",
+    "icon": "/icons/services/grafana.png",
+    "category": "Monitoring",
+    "desktop": true,
+    "startMenu": true,
+    "enabled": true,
+    "openMode": "tab"
+  },
+  {
+    "id": "prometheus",
+    "name": "Prometheus",
+    "description": "Metrics collection and alerting",
+    "url": "http://prometheus.homelab.local",
+    "icon": "/icons/services/prometheus.png",
+    "category": "Monitoring",
+    "desktop": true,
+    "startMenu": true,
+    "enabled": true,
+    "openMode": "window"
+  }
+]

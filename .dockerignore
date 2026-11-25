@@ -1,0 +1,15 @@
+.git
+.next
+node_modules
+npm-debug.log*
+.env*
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Asset pack: only Wallpapers/ and Fonts/ are served at runtime;
+# Icons/, Frame/ and Logo/ are source sheets for `npm run assets`.
+public/Assets/Icons
+public/Assets/Frame
+public/Assets/Logo
+**/.DS_Store

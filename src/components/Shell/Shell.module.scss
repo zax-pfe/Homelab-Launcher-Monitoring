@@ -1,0 +1,9 @@
+// Layer holding the app windows, above the desktop and below the taskbar.
+// It lets presses through to the desktop; windows re-enable pointer events.
+.windowArea {
+  position: fixed;
+  inset: 0 0 var(--xp-taskbar-height) 0;
+  z-index: var(--xp-z-windows);
+  overflow: hidden;
+  pointer-events: none;
+}

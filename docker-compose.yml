@@ -1,0 +1,8 @@
+services:
+  homelab-xp:
+    build: .
+    image: homelab-xp
+    container_name: homelab-xp
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

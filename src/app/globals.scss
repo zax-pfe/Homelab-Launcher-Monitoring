@@ -1,0 +1,142 @@
+// Global reset + Windows XP Luna design tokens.
+// Components consume tokens via var(--xp-*) in their own SCSS Modules.
+
+// Fonts from the asset pack. The system Tahoma is preferred when installed
+// (it has a real bold); otherwise the bundled regular face is used.
+@font-face {
+  font-family: "XP Tahoma";
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local("Tahoma"),
+    url("/Assets/Fonts/tahoma.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "XP Tahoma";
+  font-weight: 700;
+  font-display: swap;
+  src:
+    local("Tahoma Bold"),
+    local("Tahoma-Bold");
+}
+
+// Franklin Gothic Demi Italic: the "start" button label.
+@font-face {
+  font-family: "XP Franklin Gothic";
+  font-style: italic;
+  font-display: swap;
+  src: url("/Assets/Fonts/framdit.ttf") format("truetype");
+}
+
+:root {
+  // Typography
+  --xp-font: "XP Tahoma", Tahoma, Verdana, sans-serif;
+  --xp-font-start: "XP Franklin Gothic", "Franklin Gothic Medium", "Trebuchet MS", sans-serif;
+  --xp-font-size: 11px;
+  --xp-text: #000;
+  --xp-text-light: #fff;
+  --xp-text-shadow: 1px 1px 1px rgb(0 0 0 / 70%);
+
+  // Desktop
+  --xp-desktop-bg: #3a6ea5;
+
+  // Taskbar (Luna blue)
+  --xp-taskbar-height: 30px;
+  --xp-taskbar-bg: linear-gradient(
+    to bottom,
+    #1f2f86 0%,
+    #3165c4 3%,
+    #3682e5 6%,
+    #4490e6 10%,
+    #3883e5 12%,
+    #2b71e0 15%,
+    #2663da 18%,
+    #235bd6 20%,
+    #2258d5 23%,
+    #2157d6 38%,
+    #245ddb 54%,
+    #2562df 86%,
+    #245fdc 89%,
+    #2158d4 92%,
+    #1d4ec0 95%,
+    #1941a5 98%
+  );
+  --xp-blue: #245edc;
+  --xp-blue-light: #3168d5;
+
+  // System tray
+  --xp-tray-bg: linear-gradient(to bottom, #0c59b9 0%, #139ee9 5%, #18b5f2 10%, #139beb 14%, #1290e8 19%, #0d8dea 63%, #0d9ff1 81%, #0f9eed 88%, #119be9 91%, #1392e2 94%, #137ed7 97%, #095bc9 100%);
+  --xp-tray-border: #092e51;
+
+  // Selection
+  --xp-selection: #316ac5;
+  --xp-selection-text: #fff;
+
+  // Window / menu surfaces
+  --xp-surface: #ece9d8;
+  --xp-surface-white: #fff;
+  --xp-border: #7f9db9;
+  --xp-window-frame: #0055ea;
+  --xp-window-frame-inactive: #7a96df;
+  --xp-shadow: 2px 2px 4px rgb(0 0 0 / 50%);
+
+  // Layering
+  --xp-z-desktop: 0;
+  --xp-z-windows: 50;
+  --xp-z-taskbar: 100;
+  --xp-z-start-menu: 200;
+  --xp-z-dialog: 300;
+  --xp-z-session: 1000;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  height: 100dvh;
+  font-family: var(--xp-font);
+  font-size: var(--xp-font-size);
+  color: var(--xp-text);
+  background: var(--xp-desktop-bg);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  -webkit-user-drag: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: default;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

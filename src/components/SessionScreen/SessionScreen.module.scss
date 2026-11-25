@@ -1,0 +1,209 @@
+// Full-screen overlays covering desktop and taskbar.
+%fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--xp-z-session);
+}
+
+// --- Log Off: XP welcome screen ---------------------------------------------
+
+.welcome {
+  @extend %fullscreen;
+  display: flex;
+  flex-direction: column;
+  background: #5a7edc;
+  color: #fff;
+  animation: fade-in 300ms ease-out;
+}
+
+.topBar {
+  height: 12%;
+  min-height: 50px;
+  background: #00309c;
+}
+
+.bottomBar {
+  position: relative;
+  height: 12%;
+  min-height: 50px;
+  background: linear-gradient(to bottom, #003399, #00309c 40%, #1b3fa3);
+
+  // Orange separator.
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(to right, #003399, #f99736 50%, #003399);
+  }
+}
+
+.middle {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 0 16px;
+  background: radial-gradient(circle at 10% 10%, #91b1ef 0%, #5a7edc 45%);
+
+  // Light separator under the top bar.
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(to right, #5a7edc, #fff 30%, #5a7edc);
+  }
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+  font-size: 18px;
+  text-align: right;
+}
+
+.flag {
+  width: 80px;
+  height: auto;
+  margin-bottom: -12px;
+}
+
+.logo {
+  font: bold 40px "Trebuchet MS", Tahoma, sans-serif;
+  letter-spacing: -1px;
+
+  em {
+    color: #f99736;
+    font-size: 26px;
+    font-style: normal;
+    vertical-align: super;
+  }
+}
+
+.divider {
+  width: 1px;
+  align-self: stretch;
+  margin: 15% 0;
+  background: linear-gradient(to bottom, transparent, #fff 50%, transparent);
+}
+
+.userTile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px 8px 8px;
+  border-radius: 8px;
+  color: #fff;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    background: linear-gradient(to right, #0e2f9a, #5a7edc);
+  }
+}
+
+.userAvatar {
+  border: 2px solid #fff;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.userName {
+  font-size: 18px;
+}
+
+@media (width <= 600px) {
+  .middle {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .brand {
+    align-items: center;
+    text-align: center;
+  }
+
+  .divider {
+    display: none;
+  }
+}
+
+// --- Turn Off: shutting down, then safe to turn off -------------------------
+
+.shutdown {
+  @extend %fullscreen;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  background: #000;
+  color: #fff;
+  animation: fade-to-black 1.8s ease-in both;
+}
+
+.shuttingDown,
+.safeToTurnOff {
+  grid-area: 1 / 1;
+}
+
+.shuttingDown {
+  font-size: 18px;
+  animation: hide 0s linear 1.6s both;
+}
+
+.safeToTurnOff {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: #f99736;
+  font-size: 20px;
+  animation: show 300ms ease-out 1.8s both;
+
+  small {
+    color: #888;
+    font-size: 12px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-to-black {
+  from {
+    background: #5a7edc;
+  }
+}
+
+@keyframes hide {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome,
+  .shutdown,
+  .shuttingDown,
+  .safeToTurnOff {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+}

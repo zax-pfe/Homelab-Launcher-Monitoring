@@ -1,0 +1,40 @@
+.desktop {
+  position: fixed;
+  inset: 0 0 var(--xp-taskbar-height) 0;
+  z-index: var(--xp-z-desktop);
+  background-color: var(--xp-desktop-bg);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+// Area icons can be placed in (small margin from the screen edges).
+.icons {
+  position: absolute;
+  inset: 4px 2px;
+}
+
+// One absolutely positioned slot per icon; only the icon itself catches clicks,
+// the rest of the slot behaves like empty desktop.
+.slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.dragging {
+  z-index: 1;
+}
+
+// XP selection rectangle (press on an empty spot and drag).
+.marquee {
+  position: absolute;
+  z-index: 2;
+  border: 1px solid var(--xp-selection);
+  background: rgb(49 106 197 / 35%);
+  pointer-events: none;
+}
