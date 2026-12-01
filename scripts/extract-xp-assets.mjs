@@ -1,7 +1,8 @@
 // Extracts the icons and UI sprites the app uses from the raw Windows XP asset
-// pack (public/Assets) into public/icons and public/ui, and lists the
-// wallpapers (public/Assets/Wallpapers) and avatars (public/avatars) in
-// src/config/personalization.json.
+// pack (public/Assets) into public/icons and public/ui, lists the wallpapers
+// (public/Assets/Wallpapers) and avatars (public/avatars) in
+// src/config/personalization.json, and the "Change Icon" gallery in
+// src/config/icon-gallery.json.
 //
 //   npm run assets
 //
@@ -29,10 +30,28 @@ const ICONS = [
   ["icons/system/arrange.png", 32, 0, 11],
   ["icons/system/log-off.png", 32, 11, 10],
   ["icons/system/turn-off.png", 32, 20, 8],
+  ["icons/system/add-remove-programs.png", 32, 10, 0],
   // Small icons (16 px)
   ["icons/system/folder.png", 16, 12, 9],
   ["icons/system/volume.png", 16, 22, 0],
 ];
+
+/** Icons offered in the "Change Icon" gallery when editing a service: [name, column, row] on the 48 px sheet. */
+const GALLERY = [
+  ["globe", 0, 0], ["users", 4, 0], ["display", 6, 0], ["programs", 9, 0],
+  ["calendar", 0, 1], ["internet", 2, 1], ["music", 4, 1], ["chat", 9, 1],
+  ["cd-music", 5, 2], ["computer", 1, 3], ["media-player", 4, 3], ["hard-drive", 8, 3],
+  ["floppy", 3, 4], ["camera", 6, 4], ["phone", 8, 4], ["printer", 9, 4],
+  ["scanner", 0, 5], ["camcorder", 4, 5], ["key", 3, 6], ["clock", 9, 6],
+  ["folder", 0, 8], ["recycle-bin", 9, 9], ["network-computer", 14, 0],
+  ["settings", 13, 1], ["workstation", 10, 2], ["storage", 17, 3],
+  ["star", 13, 5], ["search", 16, 5], ["network", 13, 7], ["browser", 14, 7],
+  ["lock", 0, 11], ["power", 6, 11], ["video", 3, 16], ["music-file", 5, 16],
+  ["mail", 3, 17], ["download", 1, 18], ["home", 6, 19],
+  ["help", 8, 19], ["chip", 9, 19], ["nas", 4, 15], ["remote", 14, 14],
+  ["notes", 18, 12], ["windows", 15, 10], ["info", 12, 19],
+];
+const ICON_GALLERY = "src/config/icon-gallery.json";
 
 const UI_THEME = `${PACK}/Frame/UI Theme.png`;
 const CAPTION_SIZE = 21;
@@ -139,6 +158,15 @@ async function listPersonalization() {
 
 await listPersonalization();
 for (const icon of ICONS) await extractIcon(icon);
+for (const [name, column, row] of GALLERY) await extractIcon([`icons/gallery/${name}.png`, 48, column, row]);
+
+// Gallery list: the service icons first, then the extra gallery icons.
+const galleryIcons = [
+  ...ICONS.filter(([path]) => path.startsWith("icons/services/")).map(([path]) => `/${path}`),
+  ...GALLERY.map(([name]) => `/icons/gallery/${name}.png`),
+];
+await writeFile(ICON_GALLERY, `${JSON.stringify(galleryIcons, null, 2)}\n`);
+console.log(`✓ ${ICON_GALLERY}: ${galleryIcons.length} icons`);
 for (const sprite of UI_SPRITES) await extractStrip(sprite);
 // Welcome screen logo + app icons (browser tab, PWA).
 await extractFlag("ui/xp-flag.png", 160, 0);

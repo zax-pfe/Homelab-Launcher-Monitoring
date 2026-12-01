@@ -6,3 +6,9 @@ services:
     ports:
       - "3000:3000"
     restart: unless-stopped
+    volumes:
+      # Services edited from "Add or Remove Programs" + uploaded icons.
+      - homelab-xp-data:/app/data
+
+volumes:
+  homelab-xp-data:

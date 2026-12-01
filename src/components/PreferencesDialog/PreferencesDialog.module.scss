@@ -1,4 +1,4 @@
-// Property sheet controls (the window frame comes from Window).
+// Property sheet layout (frame: Window, controls: styles/controls.module.scss).
 
 .overlay {
   position: fixed;
@@ -73,89 +73,6 @@
   padding-top: 8px;
 }
 
-// --- Controls ---------------------------------------------------------------
-
-.group {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  margin: 0;
-  padding: 6px 10px 10px;
-  border: 1px solid #d0d0bf;
-  border-radius: 4px;
-
-  legend {
-    padding: 0 3px;
-    color: #0046d5;
-  }
-}
-
-.button {
-  min-width: 75px;
-  height: 23px;
-  padding: 0 10px;
-  border: 1px solid #003c74;
-  border-radius: 3px;
-  background: linear-gradient(to bottom, #fff, #ecebe6 86%, #d6d0c5);
-
-  &:hover {
-    box-shadow:
-      inset -1px 1px #fff0cf,
-      inset 1px 2px #fdd889,
-      inset -2px 2px #fbc761,
-      inset 2px -2px #e5a01a;
-  }
-
-  &:active {
-    background: linear-gradient(to bottom, #cdcac3, #e3e3db 8%, #e5e5de 94%, #f2f2f1);
-    box-shadow: none;
-  }
-
-  &:focus-visible {
-    outline: 1px dotted #000;
-    outline-offset: -4px;
-  }
-}
-
-.field {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.input {
-  width: 200px;
-  height: 21px;
-  padding: 1px 3px;
-  border: 1px solid #7f9db9;
-  font: inherit;
-  user-select: text;
-
-  &:focus {
-    outline: none;
-  }
-}
-
-.checkbox {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.listBox {
-  width: 100%;
-  padding: 1px;
-  border: 1px solid #7f9db9;
-  font: inherit;
-  outline: none;
-
-  option:checked {
-    background: var(--xp-selection) linear-gradient(var(--xp-selection), var(--xp-selection));
-    color: var(--xp-selection-text);
-  }
-}
-
 // --- User tab: avatar picker ------------------------------------------------
 
 .avatars {
@@ -182,15 +99,6 @@
 .avatarSelected,
 .avatarSelected:hover {
   border-color: var(--xp-selection);
-}
-
-.visuallyHidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 // --- Desktop tab: monitor preview -------------------------------------------

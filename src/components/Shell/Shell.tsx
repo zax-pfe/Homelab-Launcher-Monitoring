@@ -4,9 +4,11 @@ import { useReducer, useState } from "react";
 import AppWindow from "@/components/AppWindow/AppWindow";
 import Desktop from "@/components/Desktop/Desktop";
 import PreferencesDialog, { type PreferencesTab } from "@/components/PreferencesDialog/PreferencesDialog";
+import ServicesDialog from "@/components/ServicesDialog/ServicesDialog";
 import SessionScreen, { type SessionState } from "@/components/SessionScreen/SessionScreen";
 import StartMenu from "@/components/StartMenu/StartMenu";
 import Taskbar from "@/components/Taskbar/Taskbar";
+import { desktopApps, startMenuApps } from "@/lib/catalog";
 import { openInNewTab } from "@/lib/openInNewTab";
 import { usePreferences } from "@/lib/preferences";
 import { getActiveWindowId, windowsReducer, type Bounds } from "@/lib/windows";
@@ -17,23 +19,27 @@ import styles from "./Shell.module.scss";
 const DEFAULT_WINDOW = { width: 1000, height: 680, margin: 20, cascade: 28 };
 
 type Props = {
-  desktopApps: AppConfig[];
-  startMenuApps: AppConfig[];
+  /** Full service catalog (including disabled services), read from the server. */
+  catalog: AppConfig[];
+  /** Icons uploaded from the "Add or Remove Programs" dialog. */
+  uploadedIcons: string[];
 };
 
-/** Client root: owns the cross-component UI state (windows, Start Menu, dialog, session). */
-export default function Shell({ desktopApps, startMenuApps }: Props) {
+/** Client root: owns the cross-component UI state (windows, Start Menu, dialogs, session). */
+export default function Shell({ catalog, uploadedIcons }: Props) {
   const { startMenu } = usePreferences();
   const [startOpen, setStartOpen] = useState(false);
   const [preferencesTab, setPreferencesTab] = useState<PreferencesTab | null>(null);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [session, setSession] = useState<SessionState>("active");
   const [windows, dispatch] = useReducer(windowsReducer, []);
 
   const activeWindowId = getActiveWindowId(windows);
+  const menuApps = startMenuApps(catalog);
 
   // Favorites in the user's order; ids of removed/disabled apps are ignored.
   const favorites = startMenu.favorites
-    .map((id) => startMenuApps.find((app) => app.id === id))
+    .map((id) => menuApps.find((app) => app.id === id))
     .filter((app): app is AppConfig => app !== undefined);
 
   /** Cascades new windows from the top-left, sized to fit the screen. */
@@ -60,7 +66,7 @@ export default function Shell({ desktopApps, startMenuApps }: Props) {
 
   return (
     <>
-      <Desktop apps={desktopApps} onLaunch={launch} />
+      <Desktop apps={desktopApps(catalog)} onLaunch={launch} />
 
       <div className={styles.windowArea} data-window-area>
         {windows.map((state) => {
@@ -82,13 +88,17 @@ export default function Shell({ desktopApps, startMenuApps }: Props) {
 
       <StartMenu
         open={startOpen}
-        apps={startMenuApps}
+        apps={menuApps}
         favorites={favorites}
         onLaunch={launch}
         onClose={() => setStartOpen(false)}
         onOpenPreferences={(tab) => {
           setStartOpen(false);
           setPreferencesTab(tab);
+        }}
+        onOpenServices={() => {
+          setStartOpen(false);
+          setServicesOpen(true);
         }}
         onSessionChange={(state) => {
           setStartOpen(false);
@@ -107,6 +117,9 @@ export default function Shell({ desktopApps, startMenuApps }: Props) {
       />
       {preferencesTab && (
         <PreferencesDialog initialTab={preferencesTab} onClose={() => setPreferencesTab(null)} />
+      )}
+      {servicesOpen && (
+        <ServicesDialog catalog={catalog} uploadedIcons={uploadedIcons} onClose={() => setServicesOpen(false)} />
       )}
       {session !== "active" && (
         <SessionScreen state={session} onResume={() => setSession("active")} />

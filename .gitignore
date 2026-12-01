@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# services catalog + icons edited from the UI (DATA_DIR)
+/data

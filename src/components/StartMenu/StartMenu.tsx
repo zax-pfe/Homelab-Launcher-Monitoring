@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { PreferencesTab } from "@/components/PreferencesDialog/PreferencesDialog";
 import type { SessionState } from "@/components/SessionScreen/SessionScreen";
-import { groupByCategory } from "@/lib/apps";
+import { groupByCategory } from "@/lib/catalog";
 import { getAvatar } from "@/lib/personalization";
 import { resetIconPositions, toggleFavorite, usePreferences } from "@/lib/preferences";
 import type { AppConfig } from "@/types/app";
@@ -19,6 +19,8 @@ type Props = {
   onLaunch: (app: AppConfig) => void;
   onClose: () => void;
   onOpenPreferences: (tab: PreferencesTab) => void;
+  /** Opens the "Add or Remove Programs" dialog (service catalog editor). */
+  onOpenServices: () => void;
   onSessionChange: (state: Exclude<SessionState, "active">) => void;
 };
 
@@ -37,6 +39,7 @@ export default function StartMenu({
   onLaunch,
   onClose,
   onOpenPreferences,
+  onOpenServices,
   onSessionChange,
 }: Props) {
   const { user } = usePreferences();
@@ -199,6 +202,12 @@ export default function StartMenu({
               </button>
             </li>
           ))}
+          <li>
+            <button type="button" className={styles.systemItem} title="Add, edit or remove homelab services" onClick={onOpenServices}>
+              <Image src="/icons/system/add-remove-programs.png" alt="" width={24} height={24} />
+              Add or Remove Programs
+            </button>
+          </li>
           <li>
             <hr className={styles.systemSeparator} />
           </li>

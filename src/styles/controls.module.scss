@@ -1,0 +1,108 @@
+// Windows XP Luna form controls, shared by the dialogs.
+
+// Group box ("fieldset" with a blue legend).
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 10px 10px;
+  border: 1px solid #d0d0bf;
+  border-radius: 4px;
+
+  legend {
+    padding: 0 3px;
+    color: #0046d5;
+  }
+}
+
+// Push button.
+.button {
+  min-width: 75px;
+  height: 23px;
+  padding: 0 10px;
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, #fff, #ecebe6 86%, #d6d0c5);
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    box-shadow:
+      inset -1px 1px #fff0cf,
+      inset 1px 2px #fdd889,
+      inset -2px 2px #fbc761,
+      inset 2px -2px #e5a01a;
+  }
+
+  &:active:not(:disabled) {
+    background: linear-gradient(to bottom, #cdcac3, #e3e3db 8%, #e5e5de 94%, #f2f2f1);
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: -4px;
+  }
+
+  &:disabled {
+    border-color: #c9c7ba;
+    background: #f5f4ea;
+    color: #aca899;
+  }
+}
+
+// Label + control on one line.
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+// Text box.
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 21px;
+  padding: 1px 3px;
+  border: 1px solid var(--xp-border);
+  background: #fff;
+  font: inherit;
+  user-select: text;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+// Checkbox or radio button with its label.
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+// List box (<select size>).
+.listBox {
+  width: 100%;
+  padding: 1px;
+  border: 1px solid var(--xp-border);
+  font: inherit;
+  outline: none;
+
+  option:checked {
+    background: var(--xp-selection) linear-gradient(var(--xp-selection), var(--xp-selection));
+    color: var(--xp-selection-text);
+  }
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

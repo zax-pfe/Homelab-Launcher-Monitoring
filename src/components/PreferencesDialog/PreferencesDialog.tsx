@@ -13,6 +13,7 @@ import {
   usePreferences,
   type Preferences,
 } from "@/lib/preferences";
+import controls from "@/styles/controls.module.scss";
 import styles from "./PreferencesDialog.module.scss";
 
 export type PreferencesTab = "user" | "desktop" | "taskbar";
@@ -73,10 +74,10 @@ export default function PreferencesDialog({ initialTab, onClose }: Props) {
           </div>
 
           <div className={styles.actions}>
-            <button type="button" className={styles.button} onClick={handleReset}>
+            <button type="button" className={controls.button} onClick={handleReset}>
               Restore Defaults
             </button>
-            <button type="button" className={styles.button} onClick={onClose} autoFocus>
+            <button type="button" className={controls.button} onClick={onClose} autoFocus>
               OK
             </button>
           </div>
@@ -95,12 +96,12 @@ function UserTab({ preferences: { user } }: TabProps) {
 
   return (
     <>
-      <fieldset className={styles.group}>
+      <fieldset className={controls.group}>
         <legend>Session</legend>
-        <label className={styles.field}>
+        <label className={controls.field}>
           User name:
           <input
-            className={styles.input}
+            className={controls.input}
             value={user.name}
             maxLength={MAX_NAME_LENGTH}
             onChange={(event) => setUser({ name: event.target.value })}
@@ -110,7 +111,7 @@ function UserTab({ preferences: { user } }: TabProps) {
         </label>
       </fieldset>
 
-      <fieldset className={styles.group}>
+      <fieldset className={controls.group}>
         <legend>Picture</legend>
         <div className={styles.avatars} role="radiogroup" aria-label="Picture">
           {AVATARS.map((avatar) => (
@@ -122,7 +123,7 @@ function UserTab({ preferences: { user } }: TabProps) {
               <input
                 type="radio"
                 name="avatar"
-                className={styles.visuallyHidden}
+                className={controls.visuallyHidden}
                 checked={avatar.id === user.avatar}
                 onChange={() => setUser({ avatar: avatar.id })}
               />
@@ -151,10 +152,10 @@ function DesktopTab({ preferences: { desktop } }: TabProps) {
         />
       </div>
 
-      <fieldset className={styles.group}>
+      <fieldset className={controls.group}>
         <legend>Background</legend>
         <select
-          className={styles.listBox}
+          className={controls.listBox}
           size={Math.min(WALLPAPERS.length, 5)}
           value={desktop.wallpaper}
           aria-label="Background"
@@ -168,9 +169,9 @@ function DesktopTab({ preferences: { desktop } }: TabProps) {
         </select>
       </fieldset>
 
-      <fieldset className={styles.group}>
+      <fieldset className={controls.group}>
         <legend>Icons</legend>
-        <label className={styles.checkbox}>
+        <label className={controls.checkbox}>
           <input
             type="checkbox"
             checked={desktop.iconSize === "large"}
@@ -178,7 +179,7 @@ function DesktopTab({ preferences: { desktop } }: TabProps) {
           />
           Use large icons
         </label>
-        <button type="button" className={styles.button} onClick={resetIconPositions}>
+        <button type="button" className={controls.button} onClick={resetIconPositions}>
           Arrange Icons
         </button>
       </fieldset>
@@ -192,9 +193,9 @@ function TaskbarTab({ preferences: { taskbar } }: TabProps) {
   }
 
   return (
-    <fieldset className={styles.group}>
+    <fieldset className={controls.group}>
       <legend>Taskbar appearance</legend>
-      <label className={styles.checkbox}>
+      <label className={controls.checkbox}>
         <input
           type="checkbox"
           checked={taskbar.showQuickLaunch}
@@ -202,7 +203,7 @@ function TaskbarTab({ preferences: { taskbar } }: TabProps) {
         />
         Show Quick Launch (pinned Start menu apps)
       </label>
-      <label className={styles.checkbox}>
+      <label className={controls.checkbox}>
         <input
           type="checkbox"
           checked={taskbar.showClock}

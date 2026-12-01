@@ -12,30 +12,23 @@ npx tsc --noEmit
 npm run build
 ```
 
-## Ajouter ou modifier un service
+## Gérer les services
 
-Tout se passe dans [`src/config/apps.json`](src/config/apps.json) :
+Depuis le bureau : menu **start → Add or Remove Programs**.
 
-```json
-{
-  "id": "immich",
-  "name": "Immich",
-  "description": "Photo and video backup",
-  "url": "http://immich.homelab.local",
-  "icon": "/icons/immich.svg",
-  "category": "Media",
-  "desktop": true,
-  "startMenu": true,
-  "enabled": true,
-  "openMode": "window"
-}
-```
+- Ajouter (*Add New*), modifier, supprimer (*Remove*) et réordonner (*Move Up / Move Down*) les services. L'ordre est celui du bureau et du menu Démarrer.
+- Pour chaque service : nom, description, adresse (`http://` ou `https://` uniquement), catégorie (regroupement dans « All Programs »), icône, *Enabled*, *Show on the desktop*, *Show in the Start menu*, et l'ouverture : **dans une fenêtre** sur le bureau ou **dans un nouvel onglet**.
+- **Change Icon…** : choisis une icône de la galerie XP, ou *Browse…* pour envoyer ta propre image (PNG, JPG, GIF ou WebP, 512 Ko max, idéalement 48×48).
+- Les modifications restent en brouillon jusqu'à **Apply** (enregistre) ou **OK** (enregistre et ferme). **Cancel** les abandonne.
 
-- `desktop` / `startMenu` : où l'application apparaît.
-- `enabled: false` : l'application est masquée partout.
-- `category` : regroupement dans « All Programs ».
-- `openMode` : `"window"` (fenêtre sur le bureau, dans une iframe) ou `"tab"` (nouvel onglet, valeur par défaut).
-- Une entrée invalide (champ manquant, `id` en double) est ignorée avec un avertissement dans la console.
+Le catalogue est enregistré **sur le serveur**, donc partagé par tous les appareils, dans `DATA_DIR` (`./data` en développement, volume Docker `homelab-xp-data` en production) :
+
+- `data/apps.json` : la liste des services ;
+- `data/icons/` : les icônes envoyées.
+
+Tant que rien n'a été enregistré depuis l'interface, c'est le catalogue par défaut [`src/config/apps.json`](src/config/apps.json) qui est utilisé. Pour revenir à ce catalogue par défaut, supprime `data/apps.json`.
+
+> Il n'y a pas de mot de passe : toute personne ayant accès au bureau sur ton réseau local peut modifier les services.
 
 ## Visuels (pack d'assets XP)
 
@@ -48,8 +41,8 @@ Le pack (réduit à ce qui sert) est dans `public/Assets` : fonds d'écran, poli
   npm run assets
   ```
 
-  Pour utiliser une autre icône du pack : repère sa colonne / ligne sur `public/Assets/Icons/WinIcons_<taille>.png` (cases de 16, 32 ou 48 px, comptées à partir de 0), ajoute une ligne dans [`scripts/extract-xp-assets.mjs`](scripts/extract-xp-assets.mjs), relance `npm run assets`, puis référence le fichier (ex. dans le champ `icon` de `apps.json`).
-- Tu peux aussi mettre n'importe quel PNG / SVG dans `public/icons/services/` et l'indiquer dans `apps.json`.
+  Pour utiliser une autre icône du pack : repère sa colonne / ligne sur `public/Assets/Icons/WinIcons_<taille>.png` (cases de 16, 32 ou 48 px, comptées à partir de 0), ajoute une ligne dans la liste `GALLERY` de [`scripts/extract-xp-assets.mjs`](scripts/extract-xp-assets.mjs) et relance `npm run assets` : l'icône apparaît dans la galerie *Change Icon*.
+- Pour une icône qui n'est pas dans le pack : *Change Icon… → Browse…* depuis l'interface.
 - **Avatars** : les images de `public/avatars/` (PNG, JPG, GIF ou WebP, idéalement 48×48). Ajoute / supprime un fichier puis lance `npm run assets` pour régénérer la liste ; le nom du fichier donne le nom affiché (`palm-trees.png` → « Palm trees »). Le canard (`duck.png`) est l'avatar par défaut. Attention aux fichiers BMP renommés en `.jpg` : convertis-les d'abord (`sips -s format png fichier.jpg --out fichier.png` sur macOS).
 
 Seuls `Wallpapers/` et `Fonts/` du pack partent dans l'image Docker (voir `.dockerignore`) ; `Icons/`, `Frame/` et `Logo/` ne servent qu'à l'extraction (`npm run assets`) — ne les supprime pas si tu veux pouvoir ajouter des icônes.
@@ -85,7 +78,7 @@ docker compose up -d --build
 
 Le bureau est alors accessible sur `http://<ip-du-serveur>:3000` depuis le réseau local. Pour changer de port, modifie `ports` dans [`docker-compose.yml`](docker-compose.yml) (ex. `"8080:3000"`).
 
-`apps.json` et les visuels sont intégrés à l'image au moment du build : après une modification, relance `docker compose up -d --build`.
+Les services modifiés depuis l'interface sont conservés dans le volume `homelab-xp-data` (ils survivent aux mises à jour de l'image). Les visuels et le catalogue *par défaut* sont intégrés à l'image : après les avoir modifiés, relance `docker compose up -d --build`.
 
 ### PWA
 
