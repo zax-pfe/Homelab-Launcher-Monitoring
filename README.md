@@ -70,15 +70,73 @@ Clic droit sur une application du menu Démarrer → *Pin / Unpin from Start men
 
 ## Déploiement (Docker)
 
-Sur le serveur Ubuntu, dans le dossier du projet :
+Prérequis sur le serveur (Ubuntu) : Docker Engine avec le plugin Compose (`docker compose version`). L'image fonctionne en x86-64 comme en ARM64 (Raspberry Pi).
+
+### Première installation
 
 ```bash
+git clone <url-du-depot> homelab-xp
+cd homelab-xp
 docker compose up -d --build
 ```
 
-Le bureau est alors accessible sur `http://<ip-du-serveur>:3000` depuis le réseau local. Pour changer de port, modifie `ports` dans [`docker-compose.yml`](docker-compose.yml) (ex. `"8080:3000"`).
+Le bureau est accessible sur `http://<ip-du-serveur>:3000` depuis le réseau local. `docker ps` doit afficher le conteneur `homelab-xp` en `(healthy)` au bout de quelques secondes.
 
-Les services modifiés depuis l'interface sont conservés dans le volume `homelab-xp-data` (ils survivent aux mises à jour de l'image). Les visuels et le catalogue *par défaut* sont intégrés à l'image : après les avoir modifiés, relance `docker compose up -d --build`.
+### Mise à jour
+
+```bash
+cd homelab-xp
+git pull
+docker compose up -d --build
+```
+
+Les services modifiés depuis l'interface et les icônes envoyées sont conservés : ils sont dans le volume Docker `homelab-xp-data`, pas dans l'image.
+
+### Changer le port
+
+Crée un fichier `.env` à côté de `docker-compose.yml` :
+
+```bash
+HOMELAB_XP_PORT=8080
+```
+
+puis `docker compose up -d`.
+
+### Commandes utiles
+
+```bash
+docker compose logs -f          # journaux
+docker compose restart          # redémarrer
+docker compose down             # arrêter (les données restent dans le volume)
+```
+
+### Sauvegarde / restauration des services
+
+```bash
+# Sauvegarde → homelab-xp-data.tgz dans le dossier courant
+docker run --rm -v homelab-xp-data:/data:ro -v "$PWD":/backup alpine \
+  tar czf /backup/homelab-xp-data.tgz -C /data .
+
+# Restauration
+docker run --rm -v homelab-xp-data:/data -v "$PWD":/backup alpine \
+  sh -c "tar xzf /backup/homelab-xp-data.tgz -C /data && chown -R 1001:1001 /data"
+```
+
+Pour repartir du catalogue par défaut : `docker compose down && docker volume rm homelab-xp-data && docker compose up -d`.
+
+Tu préfères un dossier visible sur le serveur plutôt qu'un volume Docker ? Remplace dans `docker-compose.yml` la ligne `homelab-xp-data:/app/data` par `./data:/app/data`, puis donne ce dossier à l'utilisateur du conteneur : `mkdir -p data && sudo chown -R 1001:1001 data`.
+
+### Ce que fait l'image
+
+- Build en plusieurs étapes, image finale minimale : serveur Next.js *standalone* sur Node 24 (Alpine), sans les sources ni les dépendances de build.
+- Exécution sous un utilisateur non-root (UID/GID 1001), système de fichiers en **lecture seule** sauf `/app/data` (volume) et `/tmp`, aucune capacité Linux, `no-new-privileges`.
+- Healthcheck intégré, arrêt propre (`init`), journaux limités à 3 × 10 Mo.
+- Seuls les fonds d'écran et polices du pack partent dans l'image (voir `.dockerignore`).
+
+### Derrière un reverse proxy (Caddy, Traefik, Nginx Proxy Manager…)
+
+- Le proxy doit transmettre l'en-tête `Host` d'origine (c'est le comportement par défaut de ces trois outils). Sinon, Next.js refuse l'enregistrement des services (protection CSRF des Server Actions).
+- Si le bureau est servi en **HTTPS**, les services ouverts *dans une fenêtre* doivent l'être aussi (un navigateur refuse d'afficher du HTTP dans une page HTTPS) ; sinon, passe-les en « nouvel onglet ».
 
 ### PWA
 

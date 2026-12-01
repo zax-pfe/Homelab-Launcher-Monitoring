@@ -49,13 +49,14 @@ src/lib/catalog-store.ts    catalog + uploaded icons on disk (server only)
 src/lib/preferences.ts      preferences store: defaults, versioning, migration, sanitizing, localStorage
 src/lib/personalization.ts  wallpaper/avatar lookups
 src/lib/windows.ts          internal windows reducer (open/focus/minimize/maximize/move/close)
+src/lib/fullscreen.ts       Fullscreen API store (taskbar tray toggle; hidden where unsupported)
 src/styles/controls.module.scss  shared XP form controls (button, input, group box…)
 src/types/                  shared types
 public/Assets/               raw XP asset pack (source)
 public/icons/ public/ui/     icons + UI sprites extracted from the pack
 public/avatars/              XP user pictures (48×48 PNG)
 scripts/extract-xp-assets.mjs  pack → icons/ui extraction
-Dockerfile, docker-compose.yml   standalone Next.js image, port 3000
+Dockerfile, docker-compose.yml   standalone Next.js image (Node 24 Alpine, UID 1001, read-only rootfs, healthcheck), volume homelab-xp-data → /app/data, port HOMELAB_XP_PORT (default 3000)
 ```
 
 Keep three layers strictly separate:

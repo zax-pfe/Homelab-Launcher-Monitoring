@@ -1,14 +1,45 @@
+# Homelab XP — Windows XP desktop launcher for the homelab.
+#
+#   docker compose up -d --build     # build + start (also after a `git pull`)
+#   docker compose logs -f           # logs
+#   docker compose down              # stop (data is kept in the volume)
+#
+# Port: http://<server-ip>:3000 by default; change it with HOMELAB_XP_PORT,
+# e.g. `HOMELAB_XP_PORT=8080 docker compose up -d` or in a .env file next to
+# this one.
+
 services:
   homelab-xp:
     build: .
-    image: homelab-xp
+    image: homelab-xp:latest
     container_name: homelab-xp
-    ports:
-      - "3000:3000"
     restart: unless-stopped
+    # Small init process as PID 1: forwards stop signals to Node (clean, fast
+    # shutdowns) and reaps zombie processes.
+    init: true
+    ports:
+      - "${HOMELAB_XP_PORT:-3000}:3000"
     volumes:
       # Services edited from "Add or Remove Programs" + uploaded icons.
       - homelab-xp-data:/app/data
 
+    # --- Hardening: the app only needs to write to /app/data and /tmp ---
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+    # Keep the logs from filling the disk.
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
 volumes:
   homelab-xp-data:
+    name: homelab-xp-data

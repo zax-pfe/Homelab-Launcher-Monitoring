@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Clock from "@/components/Clock/Clock";
+import { toggleFullscreen, useFullscreen } from "@/lib/fullscreen";
 import { usePreferences } from "@/lib/preferences";
 import type { AppWindowState } from "@/lib/windows";
 import type { AppConfig } from "@/types/app";
@@ -27,6 +28,7 @@ export default function Taskbar({
   onTaskClick,
 }: Props) {
   const { taskbar } = usePreferences();
+  const fullscreen = useFullscreen();
 
   return (
     <footer className={styles.taskbar}>
@@ -81,6 +83,17 @@ export default function Taskbar({
       </ul>
 
       <div className={styles.tray}>
+        {fullscreen.supported && (
+          <button
+            type="button"
+            className={fullscreen.active ? `${styles.trayButton} ${styles.trayButtonActive}` : styles.trayButton}
+            aria-pressed={fullscreen.active}
+            title={fullscreen.active ? "Exit full screen" : "Full screen"}
+            onClick={toggleFullscreen}
+          >
+            <Image src="/icons/system/fullscreen.png" alt={fullscreen.active ? "Exit full screen" : "Full screen"} width={16} height={16} />
+          </button>
+        )}
         <Image src="/icons/system/volume.png" alt="" width={16} height={16} title="Volume" />
         {taskbar.showClock && <Clock className={styles.clock} />}
       </div>

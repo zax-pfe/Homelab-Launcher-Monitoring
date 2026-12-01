@@ -34,6 +34,7 @@ const ICONS = [
   // Small icons (16 px)
   ["icons/system/folder.png", 16, 12, 9],
   ["icons/system/volume.png", 16, 22, 0],
+  ["icons/system/fullscreen.png", 16, 7, 19],
 ];
 
 /** Icons offered in the "Change Icon" gallery when editing a service: [name, column, row] on the 48 px sheet. */

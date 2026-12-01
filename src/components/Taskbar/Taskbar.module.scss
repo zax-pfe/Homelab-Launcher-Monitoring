@@ -149,6 +149,33 @@ $start-height: 31px;
   box-shadow: inset 1px 0 1px #18bbff;
 }
 
+// Small tray button (full screen toggle).
+.trayButton {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: -4px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+
+  &:hover {
+    border-color: rgb(255 255 255 / 40%);
+    background: rgb(255 255 255 / 15%);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted #fff;
+  }
+}
+
+.trayButtonActive,
+.trayButtonActive:hover {
+  border-color: rgb(0 0 0 / 30%);
+  background: rgb(0 0 0 / 20%);
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 35%);
+}
+
 .clock {
   min-width: 48px;
   color: #fff;
